@@ -4,7 +4,7 @@ Stockouts in this retail dataset are infrequent, so they are easy to ignore. Thi
 
 **Tools:** PostgreSQL, Python (pandas, numpy, matplotlib), Power BI
 
-![Dashboard](assets/dashboard.png)
+![Dashboard](Dashboard.png)
 
 ## Business problem
 
@@ -27,7 +27,7 @@ When a store runs out of a SKU, the sale is lost, but the loss never appears in 
 
 1. **Cleaning.** Fixed inconsistencies in `retail_store_inventory.csv` and saved the result as `inventory_data_cleaned.csv`.
 2. **SQL analysis.** Created the schema with `PSQL Setup.sql`, then used `SQL Analysis.sql` to calculate stockout counts and revenue lost by region, product and category.
-3. **Exploratory analysis.** In `Cleaning+EDA.ipynb`, checked the pattern behind the numbers.
+3. **Exploratory analysis.** In `Cleaning_EDA.ipynb`, checked the pattern behind the numbers.
 4. **Reorder simulation.** `Recommendation_Simulation.sql` compares the current static reorder policy with a dynamic, volatility-based one and measures the stockout rate under each.
 5. **Dashboard.** `Supplychain_Dashboard.pbix` brings it together: KPI cards, quarterly units sold, stockout rate by category, revenue lost by region, current vs simulated stockout rate, and the ten worst SKUs.
 
@@ -43,14 +43,14 @@ Because the loss comes from many small stockouts across all regions and categori
 ## Repository structure
 
 ```
-assets/dashboard.png              dashboard screenshot
-retail_store_inventory.csv        raw data
-inventory_data_cleaned.csv        cleaned data
+Cleaning_EDA.ipynb                cleaning and exploratory analysis
+Dashboard.png                     dashboard screenshot
 PSQL Setup.sql                    database and table setup
-SQL Analysis.sql                  stockout and revenue-loss queries
-Cleaning+EDA.ipynb                cleaning and exploratory analysis
 Recommendation_Simulation.sql     reorder-point simulation
+SQL Analysis.sql                  stockout and revenue-loss queries
 Supplychain_Dashboard.pbix        Power BI dashboard
+inventory_data_cleaned.csv        cleaned data
+retail_store_inventory.csv        raw data
 README.md
 ```
 
@@ -58,7 +58,7 @@ README.md
 
 1. Load `retail_store_inventory.csv` into PostgreSQL using `PSQL Setup.sql`.
 2. Run `SQL Analysis.sql` for the stockout and revenue-loss figures.
-3. Open `Cleaning+EDA.ipynb` to repeat the cleaning and EDA.
+3. Open `Cleaning_EDA.ipynb` to repeat the cleaning and EDA.
 4. Run `Recommendation_Simulation.sql` to compare the two reorder policies.
 5. Open `Supplychain_Dashboard.pbix` in Power BI Desktop.
 
